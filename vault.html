@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Future Me 🔐 — The Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="vault.css"/>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+
+<nav class="nav-bar">
+  <a href="index.html" class="nav-logo"><span>Future</span>Me</a>
+  <a href="index.html"    class="nav-link"><span class="nav-icon">✉️</span> Letters</a>
+  <a href="vault.html"    class="nav-link"><span class="nav-icon">🔐</span> Vault</a>
+  <a href="birthday.html" class="nav-link"><span class="nav-icon">🎂</span> Birthday</a>
+</nav>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="cake-easter" id="cake-egg" title="Click me!">🎂</span>
+      <span class="logo-text">The<em> Vault</em></span>
+    </div>
+    <p class="header-sub">Your most private memories, locked away safely</p>
+  </div>
+  <div class="header-orbs">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  </div>
+</header>
+
+<main class="vault-wrap">
+
+  <!-- ADD ITEM -->
+  <section class="vault-compose">
+    <div class="section-label">✦ Add to vault</div>
+    <h2 class="section-title">Drop a Memory</h2>
+
+    <div class="compose-card">
+      <div class="compose-card-inner">
+
+        <div class="field-row">
+          <div class="field-group half">
+            <label for="vault-title">Title</label>
+            <input type="text" id="vault-title" placeholder="A secret wish, a happy day…"/>
+          </div>
+          <div class="field-group half">
+            <label for="vault-category">Category</label>
+            <select id="vault-category">
+              <option value="memory">🧠 Memory</option>
+              <option value="dream">💭 Dream</option>
+              <option value="secret">🤫 Secret</option>
+              <option value="gratitude">🙏 Gratitude</option>
+              <option value="achievement">🏆 Achievement</option>
+              <option value="photo">📸 Photo</option>
+              <option value="video">🎬 Video</option>
+              <option value="note">📝 Note</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="vault-note">Note <span class="label-sub">— optional context</span></label>
+          <textarea id="vault-note" rows="4" placeholder="What you want to remember about this moment…"></textarea>
+        </div>
+
+        <!-- Date -->
+        <div class="field-group">
+          <label for="vault-date">Date of this memory</label>
+          <input type="date" id="vault-date"/>
+        </div>
+
+        <!-- Mood -->
+        <div class="field-group">
+          <label>Mood when saving this</label>
+          <div class="mood-picker" id="mood-picker">
+            <button class="mood-btn" data-mood="😊" title="Happy">😊</button>
+            <button class="mood-btn" data-mood="🥹" title="Emotional">🥹</button>
+            <button class="mood-btn" data-mood="🤩" title="Excited">🤩</button>
+            <button class="mood-btn" data-mood="😌" title="Peaceful">😌</button>
+            <button class="mood-btn" data-mood="😢" title="Sad">😢</button>
+            <button class="mood-btn" data-mood="😤" title="Frustrated">😤</button>
+            <button class="mood-btn" data-mood="🥳" title="Celebratory">🥳</button>
+            <button class="mood-btn" data-mood="🫶" title="Loved">🫶</button>
+            <button class="mood-btn" data-mood="💪" title="Strong">💪</button>
+            <button class="mood-btn" data-mood="🌟" title="Proud">🌟</button>
+          </div>
+        </div>
+
+        <!-- Photo -->
+        <div class="field-group">
+          <label>📷 Photo <span class="label-sub">— attach a visual memory</span></label>
+          <div class="media-zone" id="vault-photo-zone">
+            <input type="file" id="vault-photo-input" accept="image/*" hidden/>
+            <div class="mz-prompt" id="vault-photo-prompt">
+              <span>🖼️</span><span>Click or drag photo</span><small>JPG · PNG · WebP</small>
+            </div>
+            <div class="mz-preview" id="vault-photo-preview" style="display:none">
+              <img id="vault-photo-img" src="" alt=""/>
+              <button class="mz-remove" id="vault-remove-photo">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video -->
+        <div class="field-group">
+          <label>🎬 Video <span class="label-sub">— capture the moment in motion</span></label>
+          <div class="media-zone" id="vault-video-zone">
+            <input type="file" id="vault-video-input" accept="video/*" hidden/>
+            <div class="mz-prompt" id="vault-video-prompt">
+              <span>🎥</span><span>Click or drag video</span><small>MP4 · MOV · WebM — max ~50 MB</small>
+            </div>
+            <div class="mz-preview" id="vault-video-preview" style="display:none">
+              <video id="vault-video-el" controls></video>
+              <button class="mz-remove" id="vault-remove-video">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="save-btn" id="vault-save-btn">
+          <span>🔐</span><span>Lock it in the Vault</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VAULT GRID -->
+  <section class="vault-gallery">
+    <div class="vault-gallery-header">
+      <div>
+        <div class="section-label">✦ Your vault</div>
+        <h2 class="section-title" style="margin-bottom:0">Sealed Memories</h2>
+      </div>
+      <div class="vault-filters" id="vault-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="memory">🧠</button>
+        <button class="filter-btn" data-filter="dream">💭</button>
+        <button class="filter-btn" data-filter="secret">🤫</button>
+        <button class="filter-btn" data-filter="gratitude">🙏</button>
+        <button class="filter-btn" data-filter="achievement">🏆</button>
+        <button class="filter-btn" data-filter="photo">📸</button>
+        <button class="filter-btn" data-filter="video">🎬</button>
+        <button class="filter-btn" data-filter="note">📝</button>
+      </div>
+    </div>
+    <div class="vault-grid" id="vault-grid">
+      <div class="empty-state" id="vault-empty">
+        <div class="empty-icon">🔐</div>
+        <p>Your vault is empty. Start locking in memories!</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- VAULT ITEM VIEWER -->
+<div class="modal-overlay" id="vault-modal" role="dialog" aria-modal="true">
+  <button class="modal-close" id="vault-modal-close">✕</button>
+  <div class="vault-viewer">
+    <div class="vv-header">
+      <div class="vv-cat" id="vv-cat"></div>
+      <div class="vv-mood" id="vv-mood"></div>
+    </div>
+    <h2 class="vv-title" id="vv-title"></h2>
+    <p class="vv-date" id="vv-date"></p>
+    <div class="vv-media" id="vv-media" style="display:none">
+      <img id="vv-photo" src="" alt="" style="display:none"/>
+      <video id="vv-video" controls style="display:none"></video>
+    </div>
+    <p class="vv-note" id="vv-note"></p>
+    <div class="vv-quote" id="vv-quote"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p>Made with 💛 for the person you're still becoming</p>
+</footer>
+
+<script src="shared.js"></script>
+<script src="vault.js"></script>
+</body>
+</html>

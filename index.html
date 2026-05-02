@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Future Me 🎂 — Write a Letter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="index.css"/>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+
+<nav class="nav-bar">
+  <a href="index.html" class="nav-logo"><span>Future</span>Me</a>
+  <a href="index.html"    class="nav-link"><span class="nav-icon">✉️</span> Letters</a>
+  <a href="vault.html"    class="nav-link"><span class="nav-icon">🔐</span> Vault</a>
+  <a href="birthday.html" class="nav-link"><span class="nav-icon">🎂</span> Birthday</a>
+</nav>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="cake-easter" id="cake-egg" title="Click me!">🎂</span>
+      <span class="logo-text">Future<em>Me</em></span>
+    </div>
+    <p class="header-sub">Letters to the person you're becoming</p>
+  </div>
+  <div class="header-orbs">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  </div>
+</header>
+<!-- Age Badge - Add this right after the header-sub -->
+<div class="age-badge" id="ageBadge">
+  <span>🎂</span>
+  <span class="age-number" id="ageValue">--</span>
+  <span>years old</span>
+</div>
+
+<main class="main-wrap">
+
+  <!-- COMPOSE -->
+  <section id="compose">
+    <div class="section-label">✦ Write a letter</div>
+    <h2 class="section-title">Dear Future Me…</h2>
+    <div class="compose-card">
+      <div class="compose-card-inner">
+
+        <div class="field-row">
+          <div class="field-group half">
+            <label for="msg-title">Letter title</label>
+            <input type="text" id="msg-title" placeholder="e.g. My 30th Birthday"/>
+          </div>
+          <div class="field-group half">
+            <label for="unlock-date">Unlock on</label>
+            <input type="date" id="unlock-date"/>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="msg-text">Your message</label>
+          <textarea id="msg-text" rows="7" placeholder="Hey future me, I hope you remember…"></textarea>
+        </div>
+
+        <!-- Photo Upload -->
+        <div class="field-group">
+          <label>📷 Photo <span class="label-sub">— a moment to remember</span></label>
+          <div class="media-zone" id="photo-zone" data-type="photo">
+            <input type="file" id="photo-input" accept="image/*" hidden/>
+            <div class="mz-prompt" id="photo-prompt">
+              <span>🖼️</span>
+              <span>Click or drag a photo here</span>
+              <small>JPG · PNG · GIF · WebP</small>
+            </div>
+            <div class="mz-preview" id="photo-preview" style="display:none">
+              <img id="photo-img" src="" alt="Preview"/>
+              <button class="mz-remove" id="remove-photo">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Upload -->
+        <div class="field-group">
+          <label>🎬 Video <span class="label-sub">— a message in motion</span></label>
+          <div class="media-zone" id="video-zone" data-type="video">
+            <input type="file" id="video-input" accept="video/*" hidden/>
+            <div class="mz-prompt" id="video-prompt">
+              <span>🎥</span>
+              <span>Click or drag a video here</span>
+              <small>MP4 · MOV · WebM — max ~50 MB</small>
+            </div>
+            <div class="mz-preview" id="video-preview" style="display:none">
+              <video id="video-el" controls></video>
+              <button class="mz-remove" id="remove-video">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Goals -->
+        <div class="field-group">
+          <label>🎯 Goals <span class="label-sub">— things you want to achieve</span></label>
+          <div class="tag-input-wrap">
+            <input type="text" id="goal-input" placeholder="Add a goal and press Enter…"/>
+            <button class="add-tag-btn" id="add-goal-btn">＋</button>
+          </div>
+          <div class="tag-list" id="goal-list"></div>
+        </div>
+
+        <!-- Bucket List -->
+        <div class="field-group">
+          <label>🪣 Bucket list <span class="label-sub">— before your next birthday</span></label>
+          <div class="tag-input-wrap">
+            <input type="text" id="bucket-input" placeholder="Add a dream and press Enter…"/>
+            <button class="add-tag-btn" id="add-bucket-btn">＋</button>
+          </div>
+          <div class="tag-list" id="bucket-list"></div>
+        </div>
+
+        <button class="save-btn" id="save-btn">
+          <span>💌</span><span>Seal &amp; Save Letter</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard">
+    <div class="section-label">✦ Your letters</div>
+    <h2 class="section-title">The Mailbox</h2>
+    <div class="cards-grid" id="cards-grid">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">📬</div>
+        <p>No letters yet. Write your first one above!</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======= PHYSICAL CARD MODAL ======= -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+  <button class="modal-close" id="modal-close">✕</button>
+  <div class="card-scene">
+    <div class="physical-card" id="physical-card">
+
+      <!-- COVER (left leaf) -->
+      <div class="card-cover" id="card-cover">
+        <div class="cover-inner">
+          <div class="cover-bg-decor"></div>
+          <div class="cover-stars">✦ &nbsp; ✦ &nbsp; ✦</div>
+          <div class="cover-content">
+            <p class="cover-eyebrow">A letter sealed for</p>
+            <h2 class="cover-title" id="cover-title">Future Me</h2>
+            <p class="cover-date"   id="cover-date"></p>
+            <div class="cover-status" id="cover-status"></div>
+            <div class="cover-hint" id="cover-open-hint">
+              <span class="hint-bounce">👉</span> Tap to open
+            </div>
+            <div class="cover-hint lock" id="cover-lock-hint" style="display:none">
+              🔒 Unlocks in <strong id="cover-countdown"></strong>
+            </div>
+          </div>
+          <div class="cover-stamp">🎂</div>
+        </div>
+      </div>
+
+      <!-- INSIDE (right leaf) -->
+      <div class="card-inside" id="card-inside">
+        <div class="inside-scroll">
+          <div class="inside-quote-band">
+            <p id="inside-quote"></p>
+          </div>
+          <div class="inside-body">
+            <div class="inside-media" id="inside-media" style="display:none">
+              <img  id="inside-photo" src="" alt="" style="display:none"/>
+              <video id="inside-video" controls style="display:none"></video>
+            </div>
+            <div class="inside-section">
+              <h4 class="inside-heading">✉ My Letter</h4>
+              <p class="inside-message" id="inside-message"></p>
+            </div>
+            <div class="inside-section" id="inside-goals-sec" style="display:none">
+              <h4 class="inside-heading">🎯 Goals</h4>
+              <ul class="inside-list" id="inside-goals-list"></ul>
+            </div>
+            <div class="inside-section" id="inside-bucket-sec" style="display:none">
+              <h4 class="inside-heading">🪣 Bucket List</h4>
+              <ul class="inside-list" id="inside-bucket-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.physical-card -->
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p>Made with 💛 for the person you're still becoming</p>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+  // Update age display
+  function updateAge() {
+    const ageEl = document.getElementById('ageValue');
+    if (ageEl) {
+      const age = calculateAge();
+      ageEl.textContent = age;
+    }
+  }
+  updateAge();
+</script>
+<script src="index.js"></script>
+</body>
+</html>

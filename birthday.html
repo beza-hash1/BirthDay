@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Future Me 🎂 — Birthday Magic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    .birthday-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+      text-align: center;
+    }
+    
+    .birthday-countdown {
+      background: linear-gradient(135deg, var(--plum), var(--rose));
+      border-radius: 2rem;
+      padding: 2rem;
+      color: white;
+      margin-bottom: 2rem;
+    }
+    
+    .countdown-big {
+      font-size: 4rem;
+      font-weight: bold;
+      font-family: var(--font-display);
+      margin: 1rem 0;
+    }
+    
+    .birthday-cake {
+      font-size: 8rem;
+      margin: 2rem 0;
+      animation: cakeBounce 1s ease-in-out infinite;
+      cursor: pointer;
+    }
+    
+    @keyframes cakeBounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .blow-btn {
+      background: linear-gradient(135deg, var(--gold), #ff8c42);
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 3rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .blow-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    
+    .heart-tree {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .tree-visual {
+      font-size: 3rem;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+
+<nav class="nav-bar">
+  <a href="index.html" class="nav-logo"><span>Future</span>Me</a>
+  <a href="index.html" class="nav-link"><span class="nav-icon">✉️</span> Letters</a>
+  <a href="vault.html" class="nav-link"><span class="nav-icon">🔐</span> Vault</a>
+  <a href="birthday.html" class="nav-link active"><span class="nav-icon">🎂</span> Birthday</a>
+</nav>
+
+<div class="birthday-container">
+  <div class="birthday-countdown" id="birthdayCard">
+    <h2>🎈 Your Birthday Countdown 🎈</h2>
+    <div class="countdown-big" id="countdownDisplay">--</div>
+    <p>until May 3rd!</p>
+  </div>
+  
+  <div id="cakeSection">
+    <div class="birthday-cake" id="birthdayCake">🎂🔥</div>
+    <button class="blow-btn" id="blowCandlesBtn">💨 Blow Out Candles 💨</button>
+  </div>
+  
+  <div class="heart-tree">
+    <h3>❤️ Heart Tree of Love ❤️</h3>
+    <div class="tree-visual" id="heartTreeVisual">🌳</div>
+    <div id="heartCountDisplay">Hearts grown: 0</div>
+    <button class="save-btn" id="waterTreeBtn" style="margin-top:1rem">💧 Water the Tree</button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p>Made with 💛 for May 3rd - Your special day!</p>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+  // Birthday logic for May 3rd
+  function getDaysUntilBirthday() {
+    const today = new Date();
+    let birthday = new Date(today.getFullYear(), 4, 3); // May 3rd
+    if (birthday < today) {
+      birthday = new Date(today.getFullYear() + 1, 4, 3);
+    }
+    const diff = birthday - today;
+    return Math.ceil(diff / (1000 * 60 * 60 * 24));
+  }
+  
+  function updateCountdown() {
+    const days = getDaysUntilBirthday();
+    const display = document.getElementById('countdownDisplay');
+    if (display) {
+      if (days === 0) display.innerHTML = '🎉 TODAY! 🎉';
+      else if (days === 1) display.innerHTML = '1 day ✨';
+      else display.innerHTML = `${days} days`;
+    }
+  }
+  
+  // Heart tree logic
+  let heartCount = localStorage.getItem('heartTreeCount') ? parseInt(localStorage.getItem('heartTreeCount')) : 0;
+  
+  function updateHeartTree() {
+    const display = document.getElementById('heartCountDisplay');
+    const tree = document.getElementById('heartTreeVisual');
+    if (display) display.innerHTML = `Hearts grown: ${heartCount}`;
+    if (tree) {
+      if (heartCount === 0) tree.innerHTML = '🌱';
+      else if (heartCount < 5) tree.innerHTML = '🌿' + '❤️'.repeat(heartCount);
+      else if (heartCount < 15) tree.innerHTML = '🌳' + '❤️'.repeat(Math.min(heartCount, 20));
+      else tree.innerHTML = '🌳🌳🌳' + '❤️'.repeat(Math.min(heartCount, 30));
+    }
+  }
+  
+  document.getElementById('waterTreeBtn')?.addEventListener('click', () => {
+    heartCount++;
+    localStorage.setItem('heartTreeCount', heartCount);
+    updateHeartTree();
+    launchConfetti(800);
+  });
+  
+  // Blow candles
+  let candlesLit = true;
+  const cake = document.getElementById('birthdayCake');
+  const blowBtn = document.getElementById('blowCandlesBtn');
+  
+  blowBtn?.addEventListener('click', () => {
+    if (candlesLit) {
+      cake.innerHTML = '🎂💨';
+      candlesLit = false;
+      launchConfetti(3000);
+      setTimeout(() => {
+        cake.innerHTML = '🎂🔥';
+        candlesLit = true;
+      }, 4000);
+    }
+  });
+  
+  updateCountdown();
+  updateHeartTree();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
