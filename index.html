@@ -1,21 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <title>Future Me 🎂 — Write a Letter</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="shared.css"/>
-  <link rel="stylesheet" href="index.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .age-badge {
+      background: var(--gradient-gold);
+      padding: 8px 24px;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: bold;
+      color: #2D1B3D;
+      box-shadow: var(--shadow-sm);
+      margin: 16px auto 8px;
+      font-size: 1rem;
+    }
+    .age-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+    }
+    .settings-mini {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .edit-birthday-link {
+      background: none;
+      border: none;
+      color: var(--rose);
+      font-size: 0.75rem;
+      cursor: pointer;
+      text-decoration: underline;
+      opacity: 0.7;
+      transition: 0.2s;
+    }
+    .edit-birthday-link:hover { opacity: 1; }
+    
+    /* Quotes Section */
+    .quotes-section {
+      margin: 40px 0 20px;
+    }
+    .quote-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 28px 24px;
+      text-align: center;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s;
+    }
+    .quote-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+    .quote-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: var(--text-primary);
+      font-style: italic;
+    }
+    .quote-author {
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: var(--rose);
+      letter-spacing: 1px;
+    }
+    .refresh-quote {
+      background: none;
+      border: 1px solid var(--border-light);
+      border-radius: 40px;
+      padding: 6px 16px;
+      margin-top: 16px;
+      cursor: pointer;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+    .refresh-quote:hover {
+      background: var(--rose);
+      color: white;
+      border-color: var(--rose);
+    }
+  </style>
 </head>
 <body>
 <canvas id="confetti-canvas"></canvas>
 
 <nav class="nav-bar">
   <a href="index.html" class="nav-logo"><span>Future</span>Me</a>
-  <a href="index.html"    class="nav-link"><span class="nav-icon">✉️</span> Letters</a>
+  <a href="index.html"    class="nav-link active"><span class="nav-icon">✉️</span> Letters</a>
   <a href="vault.html"    class="nav-link"><span class="nav-icon">🔐</span> Vault</a>
   <a href="birthday.html" class="nav-link"><span class="nav-icon">🎂</span> Birthday</a>
 </nav>
@@ -27,19 +116,35 @@
       <span class="logo-text">Future<em>Me</em></span>
     </div>
     <p class="header-sub">Letters to the person you're becoming</p>
+    <div class="age-badge" id="ageBadge">
+      <span>🎂</span>
+      <span class="age-number" id="ageValue">--</span>
+      <span>years old</span>
+    </div>
+    <div class="settings-mini">
+      <button class="edit-birthday-link" id="openBirthdayModalBtn">⚙️ edit birthday</button>
+    </div>
   </div>
   <div class="header-orbs">
     <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
   </div>
 </header>
-<!-- Age Badge - Add this right after the header-sub -->
-<div class="age-badge" id="ageBadge">
-  <span>🎂</span>
-  <span class="age-number" id="ageValue">--</span>
-  <span>years old</span>
-</div>
 
 <main class="main-wrap">
+
+  <!-- ===== NEW QUOTES SECTION ===== -->
+  <div class="quotes-section">
+    <div class="quote-card">
+      <div class="quote-icon">💬 ✨ 💖</div>
+      <div class="quote-text" id="dailyQuoteText">
+        Loading your daily inspiration...
+      </div>
+      <div class="quote-author" id="quoteAuthor">— For You, Today</div>
+      <button class="refresh-quote" id="refreshQuoteBtn">
+        🔄 New Quote
+      </button>
+    </div>
+  </div>
 
   <!-- COMPOSE -->
   <section id="compose">
@@ -47,45 +152,39 @@
     <h2 class="section-title">Dear Future Me…</h2>
     <div class="compose-card">
       <div class="compose-card-inner">
-
         <div class="field-row">
           <div class="field-group half">
             <label for="msg-title">Letter title</label>
-            <input type="text" id="msg-title" placeholder="e.g. My 30th Birthday"/>
+            <input type="text" id="msg-title" placeholder="e.g. My 30th Birthday">
           </div>
           <div class="field-group half">
             <label for="unlock-date">Unlock on</label>
-            <input type="date" id="unlock-date"/>
+            <input type="date" id="unlock-date">
           </div>
         </div>
-
         <div class="field-group">
           <label for="msg-text">Your message</label>
           <textarea id="msg-text" rows="7" placeholder="Hey future me, I hope you remember…"></textarea>
         </div>
-
-        <!-- Photo Upload -->
         <div class="field-group">
           <label>📷 Photo <span class="label-sub">— a moment to remember</span></label>
           <div class="media-zone" id="photo-zone" data-type="photo">
-            <input type="file" id="photo-input" accept="image/*" hidden/>
+            <input type="file" id="photo-input" accept="image/*" hidden>
             <div class="mz-prompt" id="photo-prompt">
               <span>🖼️</span>
               <span>Click or drag a photo here</span>
               <small>JPG · PNG · GIF · WebP</small>
             </div>
             <div class="mz-preview" id="photo-preview" style="display:none">
-              <img id="photo-img" src="" alt="Preview"/>
+              <img id="photo-img" src="" alt="Preview">
               <button class="mz-remove" id="remove-photo">✕</button>
             </div>
           </div>
         </div>
-
-        <!-- Video Upload -->
         <div class="field-group">
           <label>🎬 Video <span class="label-sub">— a message in motion</span></label>
           <div class="media-zone" id="video-zone" data-type="video">
-            <input type="file" id="video-input" accept="video/*" hidden/>
+            <input type="file" id="video-input" accept="video/*" hidden>
             <div class="mz-prompt" id="video-prompt">
               <span>🎥</span>
               <span>Click or drag a video here</span>
@@ -97,35 +196,27 @@
             </div>
           </div>
         </div>
-
-        <!-- Goals -->
         <div class="field-group">
           <label>🎯 Goals <span class="label-sub">— things you want to achieve</span></label>
           <div class="tag-input-wrap">
-            <input type="text" id="goal-input" placeholder="Add a goal and press Enter…"/>
+            <input type="text" id="goal-input" placeholder="Add a goal and press Enter…">
             <button class="add-tag-btn" id="add-goal-btn">＋</button>
           </div>
           <div class="tag-list" id="goal-list"></div>
         </div>
-
-        <!-- Bucket List -->
         <div class="field-group">
           <label>🪣 Bucket list <span class="label-sub">— before your next birthday</span></label>
           <div class="tag-input-wrap">
-            <input type="text" id="bucket-input" placeholder="Add a dream and press Enter…"/>
+            <input type="text" id="bucket-input" placeholder="Add a dream and press Enter…">
             <button class="add-tag-btn" id="add-bucket-btn">＋</button>
           </div>
           <div class="tag-list" id="bucket-list"></div>
         </div>
-
-        <button class="save-btn" id="save-btn">
-          <span>💌</span><span>Seal &amp; Save Letter</span>
-        </button>
+        <button class="save-btn" id="save-btn"><span>💌</span><span>Seal &amp; Save Letter</span></button>
       </div>
     </div>
   </section>
 
-  <!-- DASHBOARD -->
   <section id="dashboard">
     <div class="section-label">✦ Your letters</div>
     <h2 class="section-title">The Mailbox</h2>
@@ -136,16 +227,13 @@
       </div>
     </div>
   </section>
-
 </main>
 
-<!-- ======= PHYSICAL CARD MODAL ======= -->
+<!-- PHYSICAL CARD MODAL -->
 <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
   <button class="modal-close" id="modal-close">✕</button>
   <div class="card-scene">
     <div class="physical-card" id="physical-card">
-
-      <!-- COVER (left leaf) -->
       <div class="card-cover" id="card-cover">
         <div class="cover-inner">
           <div class="cover-bg-decor"></div>
@@ -153,66 +241,259 @@
           <div class="cover-content">
             <p class="cover-eyebrow">A letter sealed for</p>
             <h2 class="cover-title" id="cover-title">Future Me</h2>
-            <p class="cover-date"   id="cover-date"></p>
+            <p class="cover-date" id="cover-date"></p>
             <div class="cover-status" id="cover-status"></div>
-            <div class="cover-hint" id="cover-open-hint">
-              <span class="hint-bounce">👉</span> Tap to open
-            </div>
-            <div class="cover-hint lock" id="cover-lock-hint" style="display:none">
-              🔒 Unlocks in <strong id="cover-countdown"></strong>
-            </div>
+            <div class="cover-hint" id="cover-open-hint"><span class="hint-bounce">👉</span> Tap to open</div>
+            <div class="cover-hint lock" id="cover-lock-hint" style="display:none">🔒 Unlocks in <strong id="cover-countdown"></strong></div>
           </div>
           <div class="cover-stamp">🎂</div>
         </div>
       </div>
-
-      <!-- INSIDE (right leaf) -->
       <div class="card-inside" id="card-inside">
         <div class="inside-scroll">
-          <div class="inside-quote-band">
-            <p id="inside-quote"></p>
-          </div>
+          <div class="inside-quote-band"><p id="inside-quote"></p></div>
           <div class="inside-body">
             <div class="inside-media" id="inside-media" style="display:none">
-              <img  id="inside-photo" src="" alt="" style="display:none"/>
+              <img id="inside-photo" src="" alt="" style="display:none">
               <video id="inside-video" controls style="display:none"></video>
             </div>
-            <div class="inside-section">
-              <h4 class="inside-heading">✉ My Letter</h4>
-              <p class="inside-message" id="inside-message"></p>
-            </div>
-            <div class="inside-section" id="inside-goals-sec" style="display:none">
-              <h4 class="inside-heading">🎯 Goals</h4>
-              <ul class="inside-list" id="inside-goals-list"></ul>
-            </div>
-            <div class="inside-section" id="inside-bucket-sec" style="display:none">
-              <h4 class="inside-heading">🪣 Bucket List</h4>
-              <ul class="inside-list" id="inside-bucket-list"></ul>
-            </div>
+            <div class="inside-section"><h4 class="inside-heading">✉ My Letter</h4><p class="inside-message" id="inside-message"></p></div>
+            <div class="inside-section" id="inside-goals-sec" style="display:none"><h4 class="inside-heading">🎯 Goals</h4><ul class="inside-list" id="inside-goals-list"></ul></div>
+            <div class="inside-section" id="inside-bucket-sec" style="display:none"><h4 class="inside-heading">🪣 Bucket List</h4><ul class="inside-list" id="inside-bucket-list"></ul></div>
           </div>
         </div>
       </div>
-
-    </div><!-- /.physical-card -->
+    </div>
   </div>
 </div>
 
-<footer class="site-footer">
-  <p>Made with 💛 for the person you're still becoming</p>
-</footer>
+<!-- BIRTHDAY SETTINGS MODAL -->
+<div id="birthdayModal" class="settings-modal">
+  <div class="settings-modal-content">
+    <span class="settings-close">&times;</span>
+    <h3>🎂 Set Your Birthday</h3>
+    <p>Change your birth date – age & countdown will update automatically</p>
+    <div class="settings-form">
+      <div class="settings-field"><label>Year</label><input type="number" id="birthdayYear" placeholder="2004" value="2004"></div>
+      <div class="settings-field"><label>Month</label><select id="birthdayMonth"><option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4" selected>May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11">December</option></select></div>
+      <div class="settings-field"><label>Day</label><input type="number" id="birthdayDay" placeholder="3" min="1" max="31" value="3"></div>
+    </div>
+    <div class="settings-buttons"><button id="saveBirthdayBtn" class="save-btn">💾 Save Birthday</button><button id="closeBirthdayModalBtn" class="cancel-btn">Cancel</button></div>
+  </div>
+</div>
+
+<footer class="site-footer"><p>Made with 💛 for the person you're still becoming</p></footer>
 
 <script src="shared.js"></script>
 <script>
-  // Update age display
-  function updateAge() {
-    const ageEl = document.getElementById('ageValue');
-    if (ageEl) {
-      const age = calculateAge();
-      ageEl.textContent = age;
+  let goals = [], bucket = [];
+  let photoDataUrl = null, videoDataUrl = null;
+  let currentLetter = null;
+
+  const msgText = document.getElementById('msg-text');
+  const unlockDate = document.getElementById('unlock-date');
+  const msgTitle = document.getElementById('msg-title');
+  const goalInput = document.getElementById('goal-input');
+  const goalList = document.getElementById('goal-list');
+  const addGoalBtn = document.getElementById('add-goal-btn');
+  const bucketInput = document.getElementById('bucket-input');
+  const bucketList = document.getElementById('bucket-list');
+  const addBucketBtn = document.getElementById('add-bucket-btn');
+  const saveBtn = document.getElementById('save-btn');
+  const cardsGrid = document.getElementById('cards-grid');
+  const emptyState = document.getElementById('empty-state');
+
+  const modalOverlay = document.getElementById('modal-overlay');
+  const modalClose = document.getElementById('modal-close');
+  const physCard = document.getElementById('physical-card');
+  const coverTitle = document.getElementById('cover-title');
+  const coverDate = document.getElementById('cover-date');
+  const coverStatus = document.getElementById('cover-status');
+  const coverOpenHint = document.getElementById('cover-open-hint');
+  const coverLockHint = document.getElementById('cover-lock-hint');
+  const coverCountdown = document.getElementById('cover-countdown');
+  const insideQuote = document.getElementById('inside-quote');
+  const insideMessage = document.getElementById('inside-message');
+  const insideMedia = document.getElementById('inside-media');
+  const insidePhoto = document.getElementById('inside-photo');
+  const insideVideo = document.getElementById('inside-video');
+  const insideGoalsSec = document.getElementById('inside-goals-sec');
+  const insideGoalsList = document.getElementById('inside-goals-list');
+  const insideBucketSec = document.getElementById('inside-bucket-sec');
+  const insideBucketList = document.getElementById('inside-bucket-list');
+
+  const def = new Date(); def.setFullYear(def.getFullYear()+1);
+  unlockDate.value = def.toISOString().split('T')[0];
+
+  // ===== QUOTE FUNCTIONS =====
+  let currentQuoteDisplay = document.getElementById('dailyQuoteText');
+  let quoteAuthorSpan = document.getElementById('quoteAuthor');
+  
+  function displayRandomQuote() {
+    if (currentQuoteDisplay) {
+      const randomQuote = getRandomQuote();
+      currentQuoteDisplay.textContent = randomQuote;
+      // Extract author or just show romantic message
+      if (randomQuote.includes('–')) {
+        quoteAuthorSpan.innerHTML = `— ${randomQuote.split('–')[1].trim()}`;
+      } else {
+        quoteAuthorSpan.innerHTML = '— For You, Today 💫';
+      }
     }
   }
-  updateAge();
+  
+  document.getElementById('refreshQuoteBtn')?.addEventListener('click', () => {
+    displayRandomQuote();
+    launchConfetti(300);
+  });
+  
+  displayRandomQuote();
+
+  // Media upload functions
+  function setupMediaZone(zone, input, promptEl, previewEl, previewInner, removeBtn, type) {
+    zone.addEventListener('click', e => { if(!e.target.closest('.mz-remove')) input.click(); });
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault(); zone.classList.remove('drag-over');
+      const file = e.dataTransfer.files[0];
+      if(file) handleMediaFile(file, promptEl, previewEl, previewInner, type);
+    });
+    input.addEventListener('change', () => { if(input.files[0]) handleMediaFile(input.files[0], promptEl, previewEl, previewInner, type); });
+    removeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      if(type==='photo'){ photoDataUrl=null; input.value=''; }
+      else { videoDataUrl=null; input.value=''; }
+      promptEl.style.display='flex'; previewEl.style.display='none';
+    });
+  }
+  function handleMediaFile(file, promptEl, previewEl, inner, type) {
+    if(file.size > 52428800){ alert('File too large (max 50 MB).'); return; }
+    const reader = new FileReader();
+    reader.onload = e => {
+      if(type==='photo'){ photoDataUrl = e.target.result; inner.src = e.target.result; }
+      else { videoDataUrl = e.target.result; inner.src = e.target.result; }
+      promptEl.style.display='none'; previewEl.style.display='block';
+    };
+    reader.readAsDataURL(file);
+  }
+  setupMediaZone(document.getElementById('photo-zone'), document.getElementById('photo-input'), document.getElementById('photo-prompt'), document.getElementById('photo-preview'), document.getElementById('photo-img'), document.getElementById('remove-photo'), 'photo');
+  setupMediaZone(document.getElementById('video-zone'), document.getElementById('video-input'), document.getElementById('video-prompt'), document.getElementById('video-preview'), document.getElementById('video-el'), document.getElementById('remove-video'), 'video');
+
+  function addTag(arr, input, container) {
+    const val = input.value.trim(); if(!val) return;
+    arr.push(val); renderTags(arr, container); input.value=''; input.focus();
+  }
+  function renderTags(arr, container) {
+    container.innerHTML='';
+    arr.forEach((item,i)=>{
+      const chip=document.createElement('span'); chip.className='tag-chip';
+      chip.innerHTML=`${escHtml(item)}<button title="Remove">✕</button>`;
+      chip.querySelector('button').addEventListener('click',()=>{ arr.splice(i,1); renderTags(arr,container); });
+      container.appendChild(chip);
+    });
+  }
+  addGoalBtn.addEventListener('click',  ()=>addTag(goals, goalInput, goalList));
+  addBucketBtn.addEventListener('click',()=>addTag(bucket,bucketInput,bucketList));
+  goalInput.addEventListener('keydown',  e=>e.key==='Enter'&&addTag(goals, goalInput, goalList));
+  bucketInput.addEventListener('keydown',e=>e.key==='Enter'&&addTag(bucket,bucketInput,bucketList));
+
+  saveBtn.addEventListener('click', ()=>{
+    const message = msgText.value.trim();
+    const dateVal  = unlockDate.value;
+    if(!message){ shakeEl(msgText); return; }
+    if(!dateVal) { shakeEl(unlockDate); return; }
+    const letter = { id: Date.now(), title: msgTitle.value.trim() || 'My Letter', message, unlockDate: dateVal, goals: [...goals], bucket: [...bucket], photo: photoDataUrl, video: videoDataUrl, created: new Date().toISOString() };
+    const letters = FutureStore.getLetters();
+    letters.unshift(letter);
+    FutureStore.saveLetters(letters);
+    msgText.value=''; msgTitle.value=''; unlockDate.value=def.toISOString().split('T')[0];
+    goals=[]; bucket=[];
+    goalList.innerHTML=''; bucketList.innerHTML='';
+    photoDataUrl=null; videoDataUrl=null;
+    document.getElementById('photo-prompt').style.display='flex'; document.getElementById('photo-preview').style.display='none';
+    document.getElementById('video-prompt').style.display='flex'; document.getElementById('video-preview').style.display='none';
+    renderDashboard();
+    launchConfetti(200);
+    saveBtn.classList.add('flash');
+    setTimeout(()=>saveBtn.classList.remove('flash'),700);
+    setTimeout(()=>document.getElementById('dashboard').scrollIntoView({behavior:'smooth'}),400);
+  });
+
+  function renderDashboard(){
+    const letters = FutureStore.getLetters();
+    cardsGrid.querySelectorAll('.letter-card').forEach(c=>c.remove());
+    emptyState.style.display = letters.length ? 'none' : 'block';
+    letters.forEach((letter,idx)=>{ cardsGrid.appendChild(buildCard(letter,idx)); });
+  }
+  function buildCard(letter, idx){
+    const isOpen = isUnlocked(letter.unlockDate);
+    const days   = daysUntil(letter.unlockDate);
+    const card   = document.createElement('div');
+    card.className='letter-card'; card.style.animationDelay=`${idx*55}ms`;
+    const hasPhoto = !!letter.photo;
+    const thumbHtml = hasPhoto ? `<div class="card-thumb"><img src="${letter.photo}" alt=""/></div>` : `<div class="card-thumb"><div class="card-thumb-gradient"></div><div class="card-thumb-label">✉</div></div>`;
+    const mediaFlagHtml = (letter.photo||letter.video) ? `<div class="card-media-flag">${letter.photo?'📷':''}${letter.video?'🎬':''}</div>` : '';
+    card.innerHTML = `${thumbHtml}<div class="card-header"><div class="card-title">${escHtml(letter.title)}</div><div class="card-date">Unlocks: ${formatDate(letter.unlockDate)}</div><button class="card-delete" data-id="${letter.id}" title="Delete">✕</button></div><div class="card-body"><p class="card-preview">${escHtml(letter.message)}</p><div class="card-meta"><span class="card-status ${isOpen?'open':'locked'}">${isOpen?'🎉 Open':'🔒 Locked'}</span><span class="card-meta-info">${[letter.goals.length&&`${letter.goals.length} goal${letter.goals.length>1?'s':''}`,letter.bucket.length&&`${letter.bucket.length} bucket`].filter(Boolean).join(' · ')||'Just a letter'}</span></div>${!isOpen?`<div class="card-countdown">⏳ ${days} day${days!==1?'s':''} to go</div>`:''}${mediaFlagHtml}</div>`;
+    card.querySelector('.card-delete').addEventListener('click', e=>{ e.stopPropagation(); FutureStore.saveLetters(FutureStore.getLetters().filter(l=>l.id!==letter.id)); renderDashboard(); });
+    card.addEventListener('click', ()=>openModal(letter));
+    return card;
+  }
+  function openModal(letter){
+    currentLetter = letter;
+    const unlocked = isUnlocked(letter.unlockDate);
+    coverTitle.textContent = letter.title;
+    coverDate.textContent = `Unlock: ${formatDate(letter.unlockDate)}`;
+    coverStatus.innerHTML = unlocked ? '🎉 Open for you' : '🔒 Sealed with love';
+    coverOpenHint.style.display = unlocked ? 'flex' : 'none';
+    coverLockHint.style.display = unlocked ? 'none' : 'flex';
+    if(!unlocked) coverCountdown.textContent = `${daysUntil(letter.unlockDate)} days`;
+    physCard.classList.remove('open');
+    modalOverlay.classList.add('active');
+    document.body.style.overflow='hidden';
+    if(unlocked) setTimeout(()=>openCard(letter), 650);
+  }
+  function openCard(letter){
+    insideQuote.textContent = getRandomQuote();
+    insideMessage.textContent = letter.message;
+    if(letter.photo){ insidePhoto.src=letter.photo; insidePhoto.style.display='block'; } else insidePhoto.style.display='none';
+    if(letter.video){ insideVideo.src=letter.video; insideVideo.style.display='block'; } else insideVideo.style.display='none';
+    insideMedia.style.display = (letter.photo||letter.video) ? 'block' : 'none';
+    if(letter.goals.length){ insideGoalsSec.style.display='block'; insideGoalsList.innerHTML=letter.goals.map((g,i)=>`<li style="animation-delay:${i*55}ms">${escHtml(g)}</li>`).join(''); } else insideGoalsSec.style.display='none';
+    if(letter.bucket.length){ insideBucketSec.style.display='block'; insideBucketList.innerHTML=letter.bucket.map((b,i)=>`<li style="animation-delay:${i*55+100}ms">${escHtml(b)}</li>`).join(''); } else insideBucketSec.style.display='none';
+    physCard.classList.add('open');
+    launchConfetti(150);
+    playOpenSound();
+  }
+  document.getElementById('card-cover').addEventListener('click', ()=>{ if(currentLetter && !physCard.classList.contains('open') && isUnlocked(currentLetter.unlockDate)) openCard(currentLetter); });
+  modalClose.addEventListener('click', ()=>{ physCard.classList.remove('open'); if(insideVideo && insideVideo.pause) insideVideo.pause(); setTimeout(()=>{ modalOverlay.classList.remove('active'); document.body.style.overflow=''; currentLetter=null; }, 300); });
+  modalOverlay.addEventListener('click', e=>{ if(e.target===modalOverlay){ physCard.classList.remove('open'); if(insideVideo && insideVideo.pause) insideVideo.pause(); setTimeout(()=>{ modalOverlay.classList.remove('active'); document.body.style.overflow=''; currentLetter=null; }, 200); } });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && modalOverlay.classList.contains('active')){ physCard.classList.remove('open'); if(insideVideo && insideVideo.pause) insideVideo.pause(); setTimeout(()=>{ modalOverlay.classList.remove('active'); document.body.style.overflow=''; currentLetter=null; }, 200); } });
+
+  // Birthday modal logic
+  const birthdayModal = document.getElementById('birthdayModal');
+  const openBirthdayBtn = document.getElementById('openBirthdayModalBtn');
+  const closeModalBirthday = document.getElementById('closeBirthdayModalBtn');
+  const settingsClose = document.querySelector('.settings-close');
+  const saveBirthday = document.getElementById('saveBirthdayBtn');
+  function updateAgeUI() { const ageEl = document.getElementById('ageValue'); if(ageEl) ageEl.textContent = calculateAge(); }
+  openBirthdayBtn?.addEventListener('click', ()=>{ document.getElementById('birthdayYear').value = USER_BIRTHDAY.year; document.getElementById('birthdayMonth').value = USER_BIRTHDAY.month; document.getElementById('birthdayDay').value = USER_BIRTHDAY.day; birthdayModal.style.display = 'flex'; });
+  function closeBirthdayModalFunc(){ birthdayModal.style.display = 'none'; }
+  closeModalBirthday?.addEventListener('click', closeBirthdayModalFunc);
+  settingsClose?.addEventListener('click', closeBirthdayModalFunc);
+  saveBirthday?.addEventListener('click', ()=>{
+    const newYear = parseInt(document.getElementById('birthdayYear').value);
+    const newMonth = parseInt(document.getElementById('birthdayMonth').value);
+    const newDay = parseInt(document.getElementById('birthdayDay').value);
+    updateBirthday(newYear, newMonth, newDay);
+    updateAgeUI();
+    launchConfetti(800);
+    closeBirthdayModalFunc();
+    alert(`Birthday updated to ${formatBirthday()}! 🎉`);
+  });
+  window.addEventListener('click', (e) => { if(e.target === birthdayModal) closeBirthdayModalFunc(); });
+  updateAgeUI();
+  renderDashboard();
 </script>
-<script src="index.js"></script>
 </body>
 </html>

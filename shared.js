@@ -1,14 +1,124 @@
 // ============================================
-// PREMIUM SHARED UTILITIES - WITH AGE CALCULATION
-// Birthday: May 3, 2004
+// PREMIUM SHARED UTILITIES - COMPLETE VERSION
+// Features: Quote Library, Birthday Settings, Heart Tree
 // ============================================
 
-// Birthday Configuration
-const USER_BIRTHDAY = {
+// ============================================
+// MASSIVE QUOTE LIBRARY (50+ Programmer & Life Quotes)
+// ============================================
+const QUOTE_LIBRARY = [
+  // Programming Quotes
+  "💻 Code is like humor. When you have to explain it, it's bad. – Cory House",
+  "⚡ First, solve the problem. Then, write the code. – John Johnson",
+  "🐛 Debugging is twice as hard as writing the code in the first place. – Brian Kernighan",
+  "🚀 The only way to go fast is to go well. – Robert C. Martin",
+  "🎯 Simplicity is the soul of efficiency. – Austin Freeman",
+  "💡 Any fool can write code that a computer can understand. Good programmers write code that humans can understand.",
+  "🌟 Make it work, make it right, make it fast. – Kent Beck",
+  "🔧 Programming isn't about what you know; it's about what you can figure out.",
+  "💪 The best error message is the one that never shows up.",
+  "✨ Code never lies, comments sometimes do. – Ron Jeffries",
+  
+  // Life & Birthday Quotes
+  "🎂 Another year, another beautiful chapter of your life begins.",
+  "💖 May 3rd - The day magic entered the world!",
+  "🌸 You are not getting older, you are getting better.",
+  "✨ Age is merely the number of years the world has been enjoying you.",
+  "🌟 Every birthday is a gift. Every day is a new beginning.",
+  "💫 Your future self is watching you right now. Make them proud!",
+  "🎈 Don't just count your years, make your years count!",
+  "💕 The best is yet to come. Keep believing in your magic.",
+  "🌙 You are enough. You always have been. You always will be.",
+  "⭐ The universe conspires to help those who believe in themselves.",
+  
+  // Inspirational
+  "🔥 The only limit is your imagination. Keep coding, keep creating.",
+  "🌈 Every expert was once a beginner. Your journey is valid.",
+  "💎 You've survived 100% of your bad days. That's a perfect record.",
+  "🌻 Growth is uncomfortable but beautiful. Keep going.",
+  "🦋 You are becoming the person you once dreamed of being.",
+  "💪 Strength doesn't come from what you can do. It comes from overcoming what you once thought you couldn't.",
+  "🌟 Stars can't shine without darkness. Neither can you.",
+  "💖 Your heart knows the way. Run in that direction.",
+  "🌊 Smooth seas never made a skilled sailor.",
+  "🎯 You didn't come this far to only come this far.",
+  
+  // Funny & Relatable
+  "😅 I have 99 problems and 99 of them are off-by-one errors.",
+  "🤣 It works on my machine!",
+  "😭 Why do programmers always mix up Halloween and Christmas? Because Oct 31 = Dec 25!",
+  "🥲 I'm not arguing, I'm just explaining why I'm right.",
+  "😂 Debugging: Being the detective in a crime movie where you're also the murderer.",
+  "🤪 My code is like my humor - not everyone gets it.",
+  "🥹 The cake is a lie, but my love for you is real!",
+  "🎉 I'm not old, I'm 18 with 12 years of experience!",
+  
+  // Romantic Birthday
+  "💝 You were born in spring - bringing flowers, hope, and joy to everyone!",
+  "💗 Every May 3rd flower blooms brighter because it's your birthday.",
+  "💕 Like fine wine, you get better with every passing year.",
+  "💖 The world became more beautiful on the day you were born.",
+  "💓 Your smile lights up every room. Never forget that.",
+  "💞 You are someone's reason to smile today. Probably your future self.",
+  "❤️ Age is just a number. Your heart knows no bounds.",
+  
+  // Extra Inspiration
+  "🌠 The only way to do great work is to love what you do. – Steve Jobs",
+  "🏆 Success is not final, failure is not fatal: it is the courage to continue that counts.",
+  "📚 Your limitation—it's only your imagination.",
+  "🎨 Create the life you want to live. Paint it with bold colors.",
+  "🌈 Dream it. Wish it. Do it. Code it.",
+  "⚡ The future belongs to those who believe in the beauty of their dreams.",
+  "💎 What you seek is seeking you. – Rumi",
+  "🌙 And still, I rise. – Maya Angelou",
+  "💻 The code of life is written in the language of love and persistence.",
+  "🎂 Another trip around the sun - you're shining brighter than ever!"
+];
+
+// Get random quote
+function getRandomQuote() {
+  return QUOTE_LIBRARY[Math.floor(Math.random() * QUOTE_LIBRARY.length)];
+}
+
+// Get quote of the day (based on date)
+function getQuoteOfTheDay() {
+  const today = new Date();
+  const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+  return QUOTE_LIBRARY[dayOfYear % QUOTE_LIBRARY.length];
+}
+
+// ============================================
+// BIRTHDAY SETTINGS (User can change)
+// ============================================
+let USER_BIRTHDAY = {
   year: 2004,
   month: 4,  // May (0-indexed: 0=Jan, 4=May)
   day: 3
 };
+
+// Load saved birthday from localStorage
+function loadBirthdaySettings() {
+  const saved = localStorage.getItem('user_birthday');
+  if (saved) {
+    try {
+      USER_BIRTHDAY = JSON.parse(saved);
+    } catch(e) { console.error(e); }
+  }
+  return USER_BIRTHDAY;
+}
+
+// Save birthday to localStorage
+function saveBirthdaySettings(birthday) {
+  USER_BIRTHDAY = birthday;
+  localStorage.setItem('user_birthday', JSON.stringify(birthday));
+}
+
+// Update birthday
+function updateBirthday(year, month, day) {
+  USER_BIRTHDAY = { year, month, day };
+  localStorage.setItem('user_birthday', JSON.stringify(USER_BIRTHDAY));
+  return USER_BIRTHDAY;
+}
 
 // Calculate exact age
 function calculateAge() {
@@ -40,14 +150,27 @@ function getDaysUntilBirthday() {
   return Math.ceil(diff / (1000 * 60 * 60 * 24));
 }
 
-// Format date nicely
+// Check if today is birthday
+function isBirthdayToday() {
+  const today = new Date();
+  return today.getMonth() === USER_BIRTHDAY.month && today.getDate() === USER_BIRTHDAY.day;
+}
+
+// Format birthday as string
+function formatBirthday() {
+  const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  return `${monthNames[USER_BIRTHDAY.month]} ${USER_BIRTHDAY.day}, ${USER_BIRTHDAY.year}`;
+}
+
+// ============================================
+// FORMATTING HELPERS
+// ============================================
 function formatDate(dateStr) {
   if (!dateStr) return 'No date';
   const d = new Date(dateStr);
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
-// Check if letter is unlocked
 function isUnlocked(deliveryDate) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -56,7 +179,6 @@ function isUnlocked(deliveryDate) {
   return today >= deliver;
 }
 
-// Days until delivery
 function daysUntil(dateStr) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -66,7 +188,6 @@ function daysUntil(dateStr) {
   return Math.ceil(diff / (1000 * 60 * 60 * 24));
 }
 
-// Escape HTML
 function escHtml(str) {
   if (!str) return '';
   return str.replace(/[&<>]/g, function(m) {
@@ -77,32 +198,15 @@ function escHtml(str) {
   });
 }
 
-// Shake animation
 function shakeEl(el) {
   if (!el) return;
   el.classList.add('shake');
   setTimeout(() => el.classList.remove('shake'), 300);
 }
 
-// Random inspirational quote
-const quotes = [
-  "The best is yet to come, beautiful soul.",
-  "You are becoming everything you dreamed of.",
-  "Every small step counts. Keep going.",
-  "Be proud of how far you've come.",
-  "Your future self is cheering for you right now.",
-  "Growth is beautiful. Embrace every version of you.",
-  "You've survived everything life threw at you. That's strength.",
-  "The future belongs to those who believe in their dreams.",
-  "You are enough. You always have been.",
-  "May 3rd babies are born with magic in their hearts."
-];
-
-function randomQuote() {
-  return quotes[Math.floor(Math.random() * quotes.length)];
-}
-
-// LocalStorage Helpers
+// ============================================
+// LOCALSTORAGE HELPERS
+// ============================================
 const FutureStore = {
   getLetters() {
     const stored = localStorage.getItem('futureme_letters');
@@ -190,7 +294,6 @@ function launchConfetti(duration = 2500) {
   confettiAnimation = requestAnimationFrame(drawConfetti);
 }
 
-// Play subtle sound effect
 function playOpenSound() {
   try {
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -239,8 +342,6 @@ function initDarkMode() {
 // ============================================
 // FLOATING HEARTS
 // ============================================
-let heartInterval = null;
-
 function startFloatingHearts() {
   const container = document.createElement('div');
   container.className = 'floating-hearts';
@@ -260,7 +361,7 @@ function startFloatingHearts() {
     setTimeout(() => heart.remove(), 8000);
   }
   
-  heartInterval = setInterval(() => {
+  setInterval(() => {
     for (let i = 0; i < 2; i++) {
       setTimeout(() => addHeart(), i * 300);
     }
@@ -268,25 +369,14 @@ function startFloatingHearts() {
 }
 
 // ============================================
-// AGE DISPLAY HELPER
-// ============================================
-function updateAgeDisplay() {
-  const age = calculateAge();
-  const ageElements = document.querySelectorAll('.age-display');
-  ageElements.forEach(el => {
-    if (el) el.innerHTML = `🎂 Age: ${age} years old 🎂`;
-  });
-}
-
-// ============================================
 // INITIALIZATION
 // ============================================
 document.addEventListener('DOMContentLoaded', () => {
+  loadBirthdaySettings();
   initConfetti();
   initDarkMode();
   startFloatingHearts();
   
-  // Easter egg cake click
   const cakeEgg = document.getElementById('cake-egg');
   if (cakeEgg) {
     cakeEgg.addEventListener('click', () => {
@@ -297,11 +387,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// Export for use in other files
+// Exports
 window.FutureStore = FutureStore;
 window.launchConfetti = launchConfetti;
-window.playOpenSound = playOpenSound;
-window.randomQuote = randomQuote;
+window.getRandomQuote = getRandomQuote;
+window.getQuoteOfTheDay = getQuoteOfTheDay;
+window.QUOTE_LIBRARY = QUOTE_LIBRARY;
 window.formatDate = formatDate;
 window.isUnlocked = isUnlocked;
 window.daysUntil = daysUntil;
@@ -310,3 +401,10 @@ window.shakeEl = shakeEl;
 window.calculateAge = calculateAge;
 window.getDaysUntilBirthday = getDaysUntilBirthday;
 window.getNextBirthday = getNextBirthday;
+window.isBirthdayToday = isBirthdayToday;
+window.formatBirthday = formatBirthday;
+window.loadBirthdaySettings = loadBirthdaySettings;
+window.saveBirthdaySettings = saveBirthdaySettings;
+window.updateBirthday = updateBirthday;
+window.USER_BIRTHDAY = USER_BIRTHDAY;
+window.playOpenSound = playOpenSound;
